@@ -1,0 +1,11 @@
+services:
+  app_php7:
+    build:
+      context: ./docker/php7
+      dockerfile: Dockerfile
+    container_name: app_php7
+    restart: unless-stopped
+    volumes:
+      - ./src:/var/www
+    networks:
+      - app_network
